@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import viewMain from '@/views/viewMain'
+import viewMain from '@/views/viewMain.vue'
 
 export default {
 	components: {
@@ -52,11 +52,7 @@ span {
 @font-face {
 	font-family: 'fontOne';
 	font-display: swap;
-	src: url('https://cdn.lfio.net/site/static/404/this.ttf') format('truetype');
-}
-
-#__SVG_SPRITE_NODE__ {
-	display: none;
+	src: url('./assets/this.ttf') format('truetype');
 }
 
 /* ---- */
