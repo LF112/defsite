@@ -1,20 +1,9 @@
-import Vue from 'vue'
+import { createApp } from 'vue'
 import App from './App.vue'
-import '@/components/icon'
 
-import { Icon } from 'element-ui'
+createApp(App).mount('#defsite')
 
-Vue.config.productionTip = false
-
-Vue.use(Icon)
-
-Vue.prototype.Call = new Vue()
-
-new Vue({
-	render: h => h(App)
-}).$mount('#defsite')
-
-if (process.env.NODE_ENV === 'production') {
+if (import.meta.env.PROD) {
 	console.clear()
 	console.log(
 		'\n %c \u26a1defsite %c https://www.futiwolf.com %c BY%c LF112  \n\n',

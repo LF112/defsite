@@ -3,7 +3,7 @@
 		<div class="top">
 			<div>
 				<div class="siteUrl">
-					<i class="el-icon-link"></i>
+					<SiteIcon name="link" />
 					<p>{{ HOST }}</p>
 				</div>
 				<statusCode :isJson="isJson" />
@@ -16,7 +16,7 @@
 				<p>{{ !isJson.Info ? '页面不存在' : isJson.Info }}</p>
 			</div>
 			<div class="futi">
-				<isIcon i="futi"></isIcon>
+				<img :src="futiLogo" alt="" />
 				<p>
 					Copyright &copy; 2017 - {{ new Date().getFullYear() }}
 					<a href="https://www.lf112.net" class="LF">LF112</a>
@@ -28,9 +28,11 @@
 </template>
 
 <script>
-import statusCode from '@/components/this/statusCode'
-import menuMain from '@/components/this/menuMain'
-import isCircle from '@/components/this/circle'
+import futiLogo from '@/assets/icon/futi.svg'
+import SiteIcon from '@/components/icon/SiteIcon.vue'
+import statusCode from '@/components/this/statusCode.vue'
+import menuMain from '@/components/this/menuMain.vue'
+import isCircle from '@/components/this/circle.vue'
 export default {
 	mounted() {
 		const isDoc = document.getElementById('LF112'),
@@ -61,10 +63,12 @@ export default {
 	data() {
 		return {
 			HOST: location.host,
+			futiLogo,
 			isJson: {}
 		}
 	},
 	components: {
+		SiteIcon,
 		statusCode,
 		menuMain,
 		isCircle
@@ -100,9 +104,9 @@ export default {
 				padding-top: 10px;
 				padding-left: 14px;
 				user-select: none;
-				> i {
-					font-size: 14px;
-					font-weight: 600;
+				> svg {
+					width: 14px;
+					height: 14px;
 					color: hsla(199, 11%, 57%, 0.52);
 					margin-right: 5px;
 					line-height: 1;
@@ -143,7 +147,7 @@ export default {
 			z-index: 10;
 			display: flex;
 			align-items: center;
-			> svg {
+			> img {
 				width: 52px;
 				height: 18px;
 				padding-right: 15px;
@@ -178,7 +182,7 @@ export default {
 				height: @mobile_bottom;
 				display: block;
 				text-align: center;
-				> svg {
+				> img {
 					border-right: unset;
 					padding-right: unset;
 				}

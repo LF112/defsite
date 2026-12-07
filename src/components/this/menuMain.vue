@@ -5,19 +5,19 @@
 				:data-tooltip="isHTTPS ? '页面受到 HTTPS 保护' : '页面不安全'"
 				class="TIP"
 			>
-				<i
-					:class="isHTTPS ? 'el-icon-lock' : 'el-icon-unlock'"
+				<SiteIcon
+					:name="isHTTPS ? 'lock' : 'unlock'"
 					:style="
 						isHTTPS ? 'color: rgb(26, 228, 69)' : 'color: hsl(4, 90%, 58%)'
 					"
-				></i>
+				/>
 			</div>
 			<div class="isPath">
 				<p>{{ isPATH }}</p>
 			</div>
 			<a :href="isJson.url ? isJson.url : 'https://www.lf112.net'">
 				<div data-tooltip="主站" class="TIP">
-					<i class="el-icon-right" style="color: #00e8ff;"></i>
+					<SiteIcon name="arrow" style="color: #00e8ff;" />
 				</div>
 			</a>
 		</div>
@@ -25,7 +25,10 @@
 </template>
 
 <script>
+import SiteIcon from '@/components/icon/SiteIcon.vue'
+
 export default {
+	components: { SiteIcon },
 	props: {
 		isJson: Object
 	},
@@ -75,10 +78,10 @@ export default {
 			align-items: center;
 			justify-content: center;
 			user-select: none;
-			> i {
+			> svg {
 				color: #333;
-				font-size: 22px;
-				font-weight: bolder;
+				width: 22px;
+				height: 22px;
 			}
 		}
 	}
@@ -90,8 +93,9 @@ export default {
 				height: 35px;
 				width: 35px;
 				margin: 0 5px;
-				> i {
-					font-size: 12px;
+				> svg {
+					width: 12px;
+					height: 12px;
 				}
 			}
 			.isPath {
